@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Wabe - Viste tu estilo, marca tu onda</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --accent: #C9A66B;
+        --dark: #1A1A1A;
+        --light: #FAFAFA;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: var(--dark);
+        background-color: var(--light);
+    }
+    .font-display {
+        font-family: 'Playfair Display', serif;
+    }
+    .text-accent {
+        color: var(--accent);
+    }
+    .bg-accent {
+        background-color: var(--accent);
+    }
+    .border-accent {
+        border-color: var(--accent);
+    }
+    .hover-lift {
+        transition: all 0.3s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+    .gradient-overlay {
+        background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fadeInUp {
+        animation: fadeInUp 0.8s ease forwards;
+    }
+    .nav-link {
+        position: relative;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--accent);
+        transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+        width: 100%;
+    }
+</style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl md:text-3xl font-bold">
+                        Style<span class="text-accent">Wabe</span>
+                    </h1>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-accent font-medium">Inicio</a>
+                    <a href="#catalogo" class="nav-link text-gray-700 hover:text-accent font-medium">Catálogo</a>
+                    <a href="#nosotros" class="nav-link text-gray-700 hover:text-accent font-medium">Sobre Nosotros</a>
+                    <a href="#contacto" class="nav-link text-gray-700 hover:text-accent font-medium">Contacto</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Nav -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-accent font-medium">Inicio</a>
+                <a href="#catalogo" class="block py-2 text-gray-700 hover:text-accent font-medium">Catálogo</a>
+                <a href="#nosotros" class="block py-2 text-gray-700 hover:text-accent font-medium">Sobre Nosotros</a>
+                <a href="#contacto" class="block py-2 text-gray-700 hover:text-accent font-medium">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070" 
+                 alt="Fashion Hero" 
+                 class="w-full h-full object-cover">
+            <div class="gradient-overlay absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto animate-fadeInUp">
+            <h2 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                Viste tu estilo,<br><span class="text-accent">marca tu onda</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+                Descubre piezas únicas diseñadas para expresar quién eres. Moda contemporánea con actitud.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#catalogo" class="bg-accent hover:bg-[#b89554] text-white font-semibold px-8 py-4 rounded-full transition duration-300 shadow-lg hover:shadow-xl">
+                    Explorar Catálogo
+                </a>
+                <a href="#nosotros" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold px-8 py-4 rounded-full transition duration-300">
+                    Conoce Más
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
+            <a href="#catalogo" class="text-white animate-bounce">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Catálogo Section -->
+    <section id="catalogo" class="py-20 md:py-32 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Colección Destacada</span>
+                <h3 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4">Catálogo</h3>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+                    Piezas seleccionadas que definen las tendencias de esta temporada. Calidad y estilo en cada detalle.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden hover-lift shadow-md">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?q=80&w=735" 
+                             alt="Chamarra Urbana" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Nuevo
+                        </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-lg mb-2">Chamarra Urbana</h4>
+                        <p class="text-gray-500 text-sm mb-3">Oversized fit, colección otoño</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-2xl font-bold text-accent">$1,299 MXN</span>
+                            <button class="bg-gray-100 hover:bg-accent hover:text-white p-3 rounded-full transition duration-300 cursor-pointer" aria-label="Agregar al carrito">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden hover-lift shadow-md">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=764" 
+                             alt="Vestido Minimalista" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-lg mb-2">Vestido Minimalista</h4>
+                        <p class="text-gray-500 text-sm mb-3">Corte midi, tela premium</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-2xl font-bold text-accent">$999 MXN</span>
+                            <button class="bg-gray-100 hover:bg-accent hover:text-white p-3 rounded-full transition duration-300 cursor-pointer" aria-label="Agregar al carrito">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden hover-lift shadow-md">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=687" 
+                             alt="Conjunto Casual" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            -20%
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-lg mb-2">Conjunto Casual</h4>
+                        <p class="text-gray-500 text-sm mb-3">Top + Pantalón, algodón orgánico</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-display text-2xl font-bold text-accent">$1,599 MXN</span>
+                                <span class="text-gray-400 line-through text-sm ml-2">$1,999</span>
+                            </div>
+                            <button class="bg-gray-100 hover:bg-accent hover:text-white p-3 rounded-full transition duration-300 cursor-pointer" aria-label="Agregar al carrito">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden hover-lift shadow-md">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=715" 
+                             alt="Botas Statement" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-lg mb-2">Botas Statement</h4>
+                        <p class="text-gray-500 text-sm mb-3">Edición limitada, piel vegana</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-2xl font-bold text-accent">$2,199 MXN</span>
+                            <button class="bg-gray-100 hover:bg-accent hover:text-white p-3 rounded-full transition duration-300 cursor-pointer" aria-label="Agregar al carrito">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="border-2 border-accent text-accent hover:bg-accent hover:text-white font-semibold px-8 py-4 rounded-full transition duration-300">
+                    Ver Colección Completa
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros Section -->
+    <section id="nosotros" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-72 h-72 bg-accent/10 rounded-full -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1170" 
+                         alt="Style Wabe Team" 
+                         class="rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+                </div>
+                
+                <div>
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Nuestra Historia</span>
+                    <h3 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-6">Sobre Nosotros</h3>
+                    <div class="w-20 h-1 bg-accent mb-6"></div>
+                    
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Style Wabe nace como un <strong>negocio digital</strong> con la visión de democratizar la moda contemporánea en México. Creemos que el estilo no tiene que costar una fortuna y que cada persona merece vestir con confianza.
+                    </p>
+                    
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Actualmente nos encontramos en etapa de crecimiento y búsqueda activa de <strong>cofundadores y financiamiento</strong> para escalar operaciones. Buscamos aliados estratégicos que compartan nuestra pasión por la moda y entiendan los <strong>criterios de negocio claros</strong> que guían nuestra marca: sostenibilidad, diseño centrado en el usuario, márgenes saludables y crecimiento orgánico medible.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center p-4 bg-gray-50 rounded-xl">
+                            <i class="fas fa-bullseye text-accent text-3xl mb-3"></i>
+                            <h4 class="font-semibold mb-1">Visión</h4>
+                            <p class="text-sm text-gray-600">Líderes D2C</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-xl">
+                            <i class="fas fa-handshake text-accent text-3xl mb-3"></i>
+                            <h4 class="font-semibold mb-1">Alianzas</h4>
+                            <p class="text-sm text-gray-600">Buscamos Cofounders</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-xl">
+                            <i class="fas fa-chart-line text-accent text-3xl mb-3"></i>
+                            <h4 class="font-semibold mb-1">Escala</h4>
+                            <p class="text-sm text-gray-600">Capital Semilla</p>
+                        </div>
+                    </div>
+
+                    <a href="#contacto" class="inline-block bg-accent hover:bg-[#b89554] text-white font-semibold px-8 py-4 rounded-full transition duration-300 shadow-lg">
+                        Hablemos de Negocios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-20 md:py-32 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Conecta con Nosotros</span>
+                <h3 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4">Contacto</h3>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+                    ¿Tienes preguntas, propuesta de colaboración o interés en invertir? Nos encantaría escucharte.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12">
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-accent text-white p-3 rounded-lg">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Email</h4>
+                            <p class="text-gray-600">hola@stylewabe.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-accent text-white p-3 rounded-lg">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Ubicación</h4>
+                            <p class="text-gray-600">Ciudad de México, MX</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-accent text-white p-3 rounded-lg">
+                            <i class="fas fa-briefcase text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Inversión & Partnerships</h4>
+                            <p class="text-gray-600">ventures@stylewabe.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <form id="contact-form" class="bg-white p-8 rounded-2xl shadow-lg space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                <input type="text" id="name" name="name" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
+                            <select id="subject" name="subject" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
+                                <option value="">Selecciona una opción</option>
+                                <option value="general">Consulta General</option>
+                                <option value="mayoreo">Compras al Mayoreo</option>
+                                <option value="inversion">Propuesta de Inversión</option>
+                                <option value="cofundador">Interés como Cofundador</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full bg-accent hover:bg-[#b89554] text-white font-semibold py-4 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <h4 class="font-display text-2xl font-bold text-white mb-4">
+                        Style<span class="text-accent">Wabe</span>
+                    </h4>
+                    <p class="text-gray-400 mb-4 max-w-md">
+                        Viste tu estilo, marca tu onda. Moda contemporánea diseñada para expresar tu autenticidad.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 hover:bg-accent w-10 h-10 rounded-full flex items-center justify-center transition duration-300" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-accent w-10 h-10 rounded-full flex items-center justify-center transition duration-300" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-accent w-10 h-10 rounded-full flex items-center justify-center transition duration-300" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-accent w-10 h-10 rounded-full flex items-center justify-center transition duration-300" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Enlaces</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="hover:text-accent transition">Inicio</a></li>
+                        <li><a href="#catalogo" class="hover:text-accent transition">Catálogo</a></li>
+                        <li><a href="#nosotros" class="hover:text-accent transition">Sobre Nosotros</a></li>
+                        <li><a href="#contacto" class="hover:text-accent transition">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Legal</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent transition">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Envíos y Devoluciones</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2024 Style Wabe. Todos los derechos reservados. Hecho con pasión en México.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Contact Form Handler
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Simulate form submission
+            const button = contactForm.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = 'Enviando...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                contactForm.reset();
+                button.textContent = originalText;
+                button.disabled = false;
+            }, 1500);
+        });
+
+        // Add to cart simulation
+        document.querySelectorAll('button[aria-label="Agregar al carrito"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.closest('.p-6').querySelector('h4').textContent;
+                this.classList.add('bg-accent', 'text-white');
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                
+                setTimeout(() => {
+                    this.classList.remove('bg-accent', 'text-white');
+                    this.innerHTML = '<i class="fas fa-shopping-bag"></i>';
+                }, 2000);
+            });
+        });
+
+        // Header shadow on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
